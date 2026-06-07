@@ -1,0 +1,331 @@
+$headerColor: rgb(242, 242, 242);
+$headerColorHover: rgb(225, 225, 225);
+$backgroundColor: rgb(215, 215, 215);
+$mainTextColor: rgb(48, 48, 48);
+$transition: background-color 0.3s ease;
+$scaleTransition: transform 0.3s ease;
+
+.App {
+  min-height: 100vh;
+  background-color: $backgroundColor;
+}
+
+.header {
+  position: sticky;
+  width: 100%;
+  z-index: 10;
+  top: 0;
+  display: flex;
+  background-color: $headerColor;
+  height: 76px;
+  box-shadow: 0 0 3px gray;
+  padding: 0 16px 0 16px;
+
+  @media (min-width: 1200px) {
+    gap: 64px;
+    padding: 0;
+  }
+
+  &__logo-box {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: $transition;
+
+    @media (min-width: 1200px) {
+      width: 5%;
+    }
+
+    &__image {
+      height: 48px;
+
+      @media (min-width: 1200px) {
+        height: 64px;
+      }
+    }
+  }
+
+  &__logo-box:hover {
+    background-color: $headerColorHover;
+  }
+
+  &__navbar {
+    display: flex;
+
+    @media (min-width: 1200px) {
+      width: 50%;
+    }
+
+    &__box {
+      display: flex;
+      align-items: center;
+      height: 100%;
+      transition: $transition;
+      cursor: pointer;
+      padding-left: 8px;
+
+      @media (min-width: 1200px) {
+        padding-left: 32px;
+        padding-right: 32px;
+      }
+
+      &__button {
+        text-decoration: none;
+        letter-spacing: -1%;
+        font-weight: 600;
+        color: $mainTextColor;
+        font-size: 12px;
+
+        @media (min-width: 1200px) {
+          font-size: 24px;
+        }
+      }
+    }
+
+    &__box:hover {
+      background-color: $headerColorHover;
+    }
+  }
+}
+
+.main {
+  margin: 32px 16px 0 16px;
+  display: flex;
+  flex-direction: column;
+
+  @media (min-width: 1200px) {
+    margin: 64px 198px 0 198px;
+  }
+
+  &__section {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    align-items: center;
+    height: fit-content;
+    margin-bottom: 64px;
+    background-color: $headerColor;
+    box-shadow: 1px 1px 10px 0 gray;
+    border-radius: 25px;
+    transition: $scaleTransition;
+    gap: 32px;
+
+    @media (min-width: 1200px) {
+      display: flex;
+      align-items: start;
+      padding: 25px 25px 50px 25px;
+      margin-bottom: 128px;
+      flex-direction: column;
+    }
+
+    &__title {
+      padding-top: 32px;
+      font-size: 32px;
+      font-weight: 600;
+      letter-spacing: -1%;
+
+      @media (min-width: 1200px) {
+        padding-top: 8px;
+        font-size: 48px;
+      }
+    }
+
+    &__information {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 8px 16px 16px 16px;
+
+      @media (min-width: 1200px) {
+        gap: 32px;
+        font-size: 20px;
+      }
+
+      &__logo {
+        height: 96px;
+
+        @media (min-width: 1200px) {
+          height: 198px;
+        }
+      }
+
+      &__button-box {
+        min-width: 147px;
+
+        &__links {
+          display: flex;
+          justify-content: center;
+          margin-bottom: 24px;
+          display: flex;
+          gap: 16px;
+        }
+      }
+    }
+  }
+
+  &__section:hover {
+    transform: scale(1.01);
+  }
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  justify-content: center;
+  background-color: $headerColor;
+  box-shadow: 0 0 3px gray;
+  height: 256px;
+
+  @media (min-width: 1200px) {
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 0 32px 0 32px;
+    height: 128px;
+  }
+
+  &__logo-box {
+    margin-bottom: 24px;
+
+    @media (min-width: 1200px) {
+      margin-bottom: 0;
+      width: 5%;
+    }
+
+    &__image {
+      height: 72px;
+
+      @media (min-width: 1200px) {
+        height: 96px;
+      }
+    }
+  }
+
+  &__info-box {
+    display: flex;
+    align-items: center;
+    flex-direction: column-reverse;
+    gap: 16px;
+
+    @media (min-width: 1200px) {
+      gap: 32px;
+      flex-direction: row;
+    }
+
+    &__map-box {
+      display: flex;
+      align-items: center;
+      height: 2.4em;
+      width: 40%;
+
+      &__button {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100%;
+        width: 100%;
+        text-decoration: none;
+        color: inherit;
+        border: 2px solid $mainTextColor;
+        transition: $transition;
+      }
+
+      &__button:hover {
+        background-color: $mainTextColor;
+        color: $headerColor;
+      }
+    }
+
+    &__contacts {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+
+      @media (min-width: 1200px) {
+        align-items: start;
+      }
+
+      &__title {
+        font-size: 14px;
+      }
+
+      &__number {
+        color: inherit;
+        font-size: 14px;
+      }
+    }
+  }
+}
+
+.inex {
+  height: 64px;
+
+  @media (min-width: 1200px) {
+    height: 96px;
+  }
+}
+
+.fitnes {
+  height: 96px;
+
+  @media (min-width: 1200px) {
+    height: 256px;
+  }
+}
+
+.guns {
+  height: 160px;
+
+  @media (min-width: 1200px) {
+    height: 320px;
+  }
+}
+
+.link {
+  transition: $scaleTransition;
+  &__icon {
+    height: 24px;
+  }
+}
+
+.link:hover {
+  transform: scale(1.2);
+}
+
+.wrapper {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  padding: 0 16px 16px 16px;
+
+  @media (min-width: 1200px) {
+    flex-direction: row;
+    width: 100%;
+    gap: 86px;
+  }
+}
+
+.button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 48px;
+  text-decoration: none;
+  text-transform: uppercase;
+  color: inherit;
+  border: 2px solid $mainTextColor;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -1%;
+  transition: $transition;
+}
+
+.button:hover {
+  background-color: $mainTextColor;
+  color: $headerColor;
+}
